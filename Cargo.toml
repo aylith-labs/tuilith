@@ -103,3 +103,17 @@ insta = "1.48.0"
 # A real pty for the input reader's test: a terminal in raw mode is the only honest place to feed it.
 [target.'cfg(unix)'.dev-dependencies]
 rustix = { version = "1.1.4", features = ["event", "fs", "pty", "termios"] }
+
+# Keep workspace crates quick to compile and debuggable by file:line while compiling dependencies
+# and build scripts / proc-macros with optimization and without debug info. Halves debug artifacts
+# and cuts test runtime dramatically; `ci.yml` hashes `Cargo.toml` so cache keys roll with edits.
+[profile.dev]
+debug = "line-tables-only"
+
+[profile.dev.package."*"]
+opt-level = 2
+debug = false
+
+[profile.dev.build-override]
+opt-level = 3
+debug = false

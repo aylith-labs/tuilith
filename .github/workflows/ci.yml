@@ -28,6 +28,15 @@ jobs:
             echo "$HOME/.cargo/bin" >> "$GITHUB_PATH"
           fi
 
+      # Resolve the pinned toolchain before rust-cache runs so `rustc -vV` never fails on runners
+      # initialized with `--default-toolchain none`.
+      - name: Resolve pinned toolchain
+        run: |
+          rustup set auto-self-update disable
+          rustup toolchain install
+          toolchain="$(rustup show active-toolchain | head -1 | cut -d' ' -f1)"
+          echo "RUSTUP_TOOLCHAIN=$toolchain" >> "$GITHUB_ENV"
+
       # cache-bin off: with it on, the post step deletes every regular file that was in ~/.cargo/bin
       # when the job started (getCargoBins/cleanBin) — rustup itself. Harmless on a throwaway hosted
       # VM; on a self-hosted runner, whose home persists, it leaves every later job without rustup.
@@ -36,9 +45,14 @@ jobs:
           key: ${{ hashFiles('Cargo.toml') }}
           cache-bin: "false"
 
+      - uses: taiki-e/install-action@v2
+        with:
+          tool: nextest
+
       - run: cargo fmt --all --check
       - run: cargo clippy --workspace --all-targets -- -D warnings
-      - run: cargo test --workspace
+      - run: cargo nextest run --workspace
+      - run: cargo test --workspace --doc
       - run: cargo build --workspace --release
 
       # This job runs on Linux, so nothing else compiles the Windows input reader or the macOS build of
@@ -61,7 +75,8 @@ jobs:
         run: |
           set -euo pipefail
           cargo clippy --workspace --all-targets --no-default-features -- -D warnings
-          cargo test --workspace --no-default-features
+          cargo nextest run --workspace --no-default-features
+          cargo test --workspace --no-default-features --doc
           features=$(cargo metadata --no-deps --format-version 1 |
             python3 -c 'import json,sys; print(" ".join(json.load(sys.stdin)["packages"][0]["features"]))')
           for feature in $features; do
@@ -78,7 +93,8 @@ jobs:
           set -euo pipefail
           python3 scripts/pin-declared-floors.py
           cargo clippy --workspace --all-targets --all-features -- -D warnings
-          cargo test --workspace
+          cargo nextest run --workspace
+          cargo test --workspace --doc
           git checkout Cargo.lock
 
       # The declared MSRV is a promise to consumers pinned below the channel this repo builds with, and

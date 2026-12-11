@@ -37,7 +37,11 @@ lineage independently.
 
 - `src/provenance.rs` — the `Lineage`/`Origin` taxonomy, the `provenance!` macro, the `inventory`
   registry, and the Markdown renderer. A component declares itself; nothing keeps a second list.
-- `src/theme.rs` — nine semantic colour roles as a light/dark pair, plus terminal background detection.
+- `src/theme/` — nine semantic colour roles as a light/dark pair, plus `catalog.rs` holding the
+  shared built-in dark/light theme library (ten dark/light pairs, single dark themes, and the
+  adaptive `terminal` theme).
+- `src/hit.rs` — z-layered hit-testing (`HitMap`, `HitZone`, `BackdropBarrier`) so open modals
+  occlude all lower z-levels for both hover and clicks and route outside clicks to modal dismissal.
 - `src/preview/` — image previews: `graphics` decides kitty/sixel/halfblocks/none from the environment
   before any query (a multiplexer answers about itself, so inside one nothing is asked), `probe` asks
   the terminal through `input`'s stream rather than a second stdin reader, `worker` encodes off the UI

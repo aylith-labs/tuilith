@@ -29,6 +29,7 @@ pub mod float;
 pub mod flow;
 #[cfg(feature = "follow")]
 pub mod follow;
+pub mod hit;
 #[cfg(feature = "input")]
 pub mod input;
 pub mod inspect;
@@ -45,8 +46,11 @@ pub mod theme;
 pub use background::{Reading, Source};
 pub use float::{Anchor, Placement, Window};
 pub use flow::Pairs;
+pub use hit::{BackdropBarrier, HitMap, HitOutcome, HitZone};
 pub use overlay::Overlay;
 pub use pick::{Filter, Hit, Match};
 pub use provenance::{Lineage, Origin, Provenance};
 pub use scroll::Axis;
-pub use theme::{DEFAULT_DARK, DEFAULT_LIGHT, Mode, Palette};
+pub use theme::{
+    Appearance, BuiltInTheme, DEFAULT_DARK, DEFAULT_LIGHT, Mode, Palette, ThemeColors, ThemePair,
+};

@@ -33,6 +33,7 @@ use ratatui::style::{Color, Style};
 use ratatui::text::Line;
 use ratatui::widgets::{Block, Borders, Clear, Padding, Widget};
 
+use crate::hit::HitMap;
 use crate::theme::Palette;
 
 crate::provenance! {
@@ -180,6 +181,25 @@ impl<'a> Overlay<'a> {
         self.draw_on(frame.buffer_mut(), area)
     }
 
+    /// Clear, paint, draw the frame, and install a modal [`BackdropBarrier`](crate::hit::BackdropBarrier)
+    /// in `hits` at z-level `z` in one step.
+    ///
+    /// Every zone in `hits` with `zone.z < z` becomes inert to both hover and clicks, clicks inside
+    /// `area` that miss modal controls are absorbed as [`HitOutcome::ModalBody`](crate::hit::HitOutcome::ModalBody),
+    /// and clicks outside `area` return [`HitOutcome::Dismiss`](crate::hit::HitOutcome::Dismiss)
+    /// carrying `dismiss`.
+    #[must_use]
+    pub fn draw_modal<T>(
+        self,
+        frame: &mut Frame,
+        area: Rect,
+        hits: &mut HitMap<T>,
+        z: u16,
+        dismiss: T,
+    ) -> Rect {
+        self.draw_modal_on(frame.buffer_mut(), area, hits, z, dismiss)
+    }
+
     /// The same against a bare buffer, which is how a test looks at one.
     #[must_use]
     pub fn draw_on(self, buffer: &mut Buffer, area: Rect) -> Rect {
@@ -196,6 +216,21 @@ impl<'a> Overlay<'a> {
             )
             .render(area, buffer);
         inside
+    }
+
+    /// Draw onto a bare buffer and register the modal's [`BackdropBarrier`](crate::hit::BackdropBarrier)
+    /// in `hits` at z-level `z`.
+    #[must_use]
+    pub fn draw_modal_on<T>(
+        self,
+        buffer: &mut Buffer,
+        area: Rect,
+        hits: &mut HitMap<T>,
+        z: u16,
+        dismiss: T,
+    ) -> Rect {
+        hits.push_modal(z, area, dismiss);
+        self.draw_on(buffer, area)
     }
 }
 
@@ -358,5 +393,43 @@ mod tests {
         assert_eq!(inside.height, 0);
         assert_eq!(buffer[(0, 0)].bg, palette.background);
         assert_eq!(buffer[(1, 1)].bg, palette.background);
+    }
+
+    #[test]
+    fn draw_modal_paints_the_overlay_and_installs_its_occlusion_barrier() {
+        use crate::hit::{HitOutcome, Z_BASE, Z_MODAL};
+
+        let palette = Mode::Dark.palette();
+        let mut buffer = buffer(30, 12);
+        let mut hits = HitMap::new();
+        hits.push(Rect::new(0, 1, 10, 1), Z_BASE, "background-row");
+
+        // Before opening the modal, the background row is hit normally.
+        assert_eq!(hits.hover_target(3, 1), Some(&"background-row"));
+        assert_eq!(hits.click_target(3, 1), Some(&"background-row"));
+
+        // Drawing the modal installs the barrier at Z_MODAL in one step.
+        let modal = Rect::new(8, 3, 16, 6);
+        let inside = Overlay::bordered(palette).draw_modal_on(
+            &mut buffer,
+            modal,
+            &mut hits,
+            Z_MODAL,
+            "close-modal",
+        );
+        hits.push(Rect::new(inside.x, inside.y, 6, 1), Z_MODAL, "modal-button");
+
+        assert_eq!(buffer[(modal.x, modal.y)].bg, palette.background);
+        assert_eq!(hits.hover(3, 1), None);
+        assert_eq!(hits.click(3, 1), HitOutcome::Dismiss(&"close-modal"));
+        assert_eq!(hits.click(inside.x, inside.y + 1), HitOutcome::ModalBody);
+        assert_eq!(
+            hits.hover_target(inside.x + 1, inside.y),
+            Some(&"modal-button")
+        );
+        assert_eq!(
+            hits.click_target(inside.x + 1, inside.y),
+            Some(&"modal-button")
+        );
     }
 }

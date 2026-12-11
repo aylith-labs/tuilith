@@ -18,6 +18,7 @@ anyone else's code; the Origin column says which of our repositories it was firs
 | `float` | original | polygit | — | 0.1 | A floating window placed by corner and offset, so a resize cannot lose or corrupt where it was |
 | `flow` | original | a private repository of ours | — | 0.1 | Width-driven layout decisions — flowing rows, key/value stacking, columns, path-aware wrap — so a panel lays out from its own rect |
 | `follow` | original | tuilith | — | 0.1 | Keeps a running application's light/dark mode current from mode-2031 reports, OSC 11 and the desktop |
+| `hit` | original | tuilith | — | 0.1 | Z-layered hit-testing with modal backdrop occlusion barriers so open overlays never leak hover or clicks underneath |
 | `input` | tracked fork | crossterm | `crossterm` @ `0.29.0` | 0.1 | crossterm's Unix input reader, keeping terminal replies — mode-2031, OSC 11, DA1, cell size, kitty graphics — as events instead of keys |
 | `inspect` | original | tuilith | — | 0.1 | Painted, readable and right-variant assertions over a rendered buffer |
 | `overlay` | original | tuilith | — | 0.1 | A floating surface that clears and repaints from the theme, so it cannot come out unpainted |
@@ -30,4 +31,4 @@ anyone else's code; the Origin column says which of our repositories it was firs
 | `preview::worker` | original | tuilith | — | 0.1 | A bounded thread pool that decodes, resizes and encodes pictures, delivering only the newest answer for each slot |
 | `scroll` | original | polygit | — | 0.1 | A scrollbar whose track is carved out of the area, so it cannot be drawn over the text |
 | `tabs` | original | a private repository of ours | — | 0.1 | A tab strip that returns the column range each tab landed on, so a click cannot drift from the paint |
-| `theme` | original | a private repository of ours | — | 0.1 | Nine semantic colour roles as a light and dark pair, with terminal background detection |
+| `theme` | original | a private repository of ours | — | 0.1 | Nine semantic colour roles as a light and dark pair, plus a shared catalog of built-in dark/light themes |

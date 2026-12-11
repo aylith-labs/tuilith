@@ -1,4 +1,4 @@
-//! Nine colour roles, as a light variant and a dark one.
+//! Nine colour roles as a light/dark pair, plus a shared built-in theme library.
 //!
 //! A theme is a **pair**, never a palette plus a background switch. With one palette and a toggle,
 //! every colour chosen against dark is now on light — and the failure is not uniform: most roles stay
@@ -8,12 +8,25 @@
 //! The roles are semantic rather than literal. `ok`/`warn`/`bad` mean status, so a monochrome theme can
 //! set all three to the foreground and let weight and symbols carry state — which is what a terminal
 //! with no colour needs, and it needs no special case anywhere else.
+//!
+//! Built-in themes live in [`catalog`] and are re-exported here: ten dark/light pairs (including
+//! Catppuccin, Tokyo Night, Gruvbox, One, Solarized, Kanagawa, Rosé Pine, Phosphor, Vesper, and
+//! Terracotta), two dark singles (`dracula`, `nord`), and the adaptive 16-colour `terminal` theme.
+
+pub mod catalog;
 
 use ratatui::style::Color;
 
+pub use catalog::{
+    Appearance, BuiltInTheme, DISTINGUISHABLE, READABLE_CONTRAST, SECONDARY_CONTRAST, ThemeColors,
+    ThemePair, all_pairs, all_themes, canonical_name, contrast_between, find_theme, is_light,
+    pair_for, perceptual_distance, reads_as_given, relative_luminance, resolve_for_mode,
+    sibling_for,
+};
+
 crate::provenance! {
     component: "theme",
-    about: "Nine semantic colour roles as a light and dark pair, with terminal background detection",
+    about: "Nine semantic colour roles as a light and dark pair, plus a shared catalog of built-in dark/light themes",
     origin: crate::Origin::Private,
     lineage: crate::Lineage::Original,
     since: "0.1",

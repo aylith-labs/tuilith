@@ -1,1 +1,3 @@
 /target
+# Machine-specific Cargo config (e.g. local `mold` linker opt-in) must never be committed.
+/.cargo/config.toml
