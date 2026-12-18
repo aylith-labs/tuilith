@@ -29,6 +29,8 @@ anyone else's code; the Origin column says which of our repositories it was firs
 | `preview::probe` | original | tuilith | — | 0.1 | Asks the terminal for kitty graphics, sixel and its cell size through `input`, so an unanswered query costs no keystroke |
 | `preview::widget` | original | tuilith | — | 0.1 | Draws a cached picture, a pending box with a spinner, or a metadata card where pictures cannot be shown |
 | `preview::worker` | original | tuilith | — | 0.1 | A bounded thread pool that decodes, resizes and encodes pictures, delivering only the newest answer for each slot |
+| `profiler` | original | a private repository of ours | — | 0.1 | Always-on zero-allocation event-loop and render profiler with opt-in deep histograms and self-overhead auditing |
 | `scroll` | original | polygit | — | 0.1 | A scrollbar whose track is carved out of the area, so it cannot be drawn over the text |
+| `search` | original | a private repository of ours | — | 0.1 | In-memory SIMD multi-token search index, query tokenizer, single-facet counting, memoizer, search-time grouping pause, and search-delay ring |
 | `tabs` | original | a private repository of ours | — | 0.1 | A tab strip that returns the column range each tab landed on, so a click cannot drift from the paint |
-| `theme` | original | a private repository of ours | — | 0.1 | Nine semantic colour roles as a light and dark pair, plus a shared catalog of built-in dark/light themes |
+| `theme` | original | a private repository of ours | — | 0.1 | Nine semantic colour roles as a light and dark pair, a shared catalog of built-in dark/light themes, and an interactive swatch picker |

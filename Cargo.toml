@@ -21,7 +21,7 @@ categories = ["command-line-interface"]
 include = ["src/**", "vendor/**", "README.md", "PROVENANCE.md", "LICENSE-*", "CHANGELOG.md"]
 
 [features]
-default = ["background", "document-tree", "find", "follow", "input", "os-appearance", "preview"]
+default = ["background", "document-tree", "find", "follow", "input", "os-appearance", "preview", "search"]
 
 # A component that needs a dependency of its own is a feature, so taking one component does not compile
 # the others' dependency trees. `theme`, `overlay`, `inspect` and `provenance` need only ratatui and the
@@ -54,6 +54,9 @@ follow = ["background", "input"]
 # codecs it reads on its own `image` dependency and unification brings them here. The probe reads the
 # terminal's answers through `input`.
 preview = ["input", "dep:ratatui-image", "dep:image"]
+# In-memory SIMD multi-token search index, query tokenizer, single-facet counting, memoizer,
+# search-time grouping pause, and search-delay ring. Pulls `memchr` for SIMD substring scans.
+search = ["dep:memchr"]
 
 # The example drives the component it is named after, so it only exists when that component does.
 # Without this it is compiled under every feature selection and fails the no-default-features gate.
@@ -92,6 +95,8 @@ futures-core = { version = "0.3.33", optional = true }
 # The floor is what ratatui-image itself requires of `image`.
 ratatui-image = { version = "11.1", default-features = false, features = ["crossterm"], optional = true }
 image = { version = "0.25.6", default-features = false, features = ["png"], optional = true }
+# Pinned to the exact vetted version already present in the lockfile so declared-floor checks stay green.
+memchr = { version = "2.8.3", optional = true }
 
 [target.'cfg(unix)'.dependencies]
 rustix = { version = "1.1.4", features = ["event"], optional = true }

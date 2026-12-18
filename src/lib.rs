@@ -37,8 +37,11 @@ pub mod overlay;
 pub mod pick;
 #[cfg(feature = "preview")]
 pub mod preview;
+pub mod profiler;
 pub mod provenance;
 pub mod scroll;
+#[cfg(feature = "search")]
+pub mod search;
 pub mod tabs;
 pub mod theme;
 
@@ -49,8 +52,12 @@ pub use flow::Pairs;
 pub use hit::{BackdropBarrier, HitMap, HitOutcome, HitZone};
 pub use overlay::Overlay;
 pub use pick::{Filter, Hit, Match};
+pub use profiler::{LoopProfiler, ProfilerSnapshot, Stage};
 pub use provenance::{Lineage, Origin, Provenance};
 pub use scroll::Axis;
+#[cfg(feature = "search")]
+pub use search::{CompiledQuery, DelayRing, Memo, Needle, SearchGrouping, SearchIndex};
 pub use theme::{
-    Appearance, BuiltInTheme, DEFAULT_DARK, DEFAULT_LIGHT, Mode, Palette, ThemeColors, ThemePair,
+    Appearance, BuiltInTheme, DEFAULT_DARK, DEFAULT_LIGHT, Mode, Palette, PickerOption,
+    PickerOutcome, PickerState, ThemeColors, ThemePair, ThemePicker,
 };

@@ -1875,6 +1875,7 @@ dependencies = [
  "image",
  "insta",
  "inventory",
+ "memchr",
  "ratatui",
  "ratatui-image",
  "rustix 1.1.4",

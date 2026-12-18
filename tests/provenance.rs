@@ -29,7 +29,8 @@ fn manifest() -> String {
         feature = "find",
         feature = "follow",
         feature = "input",
-        feature = "preview"
+        feature = "preview",
+        feature = "search"
     )),
     ignore = "the record is only complete when every component is compiled in"
 )]

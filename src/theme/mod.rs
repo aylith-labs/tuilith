@@ -14,6 +14,7 @@
 //! Terracotta), two dark singles (`dracula`, `nord`), and the adaptive 16-colour `terminal` theme.
 
 pub mod catalog;
+pub mod picker;
 
 use ratatui::style::Color;
 
@@ -23,10 +24,11 @@ pub use catalog::{
     pair_for, perceptual_distance, reads_as_given, relative_luminance, resolve_for_mode,
     sibling_for,
 };
+pub use picker::{AUTO_SLUG, PickerOption, PickerOutcome, PickerState, ThemePicker};
 
 crate::provenance! {
     component: "theme",
-    about: "Nine semantic colour roles as a light and dark pair, plus a shared catalog of built-in dark/light themes",
+    about: "Nine semantic colour roles as a light and dark pair, a shared catalog of built-in dark/light themes, and an interactive swatch picker",
     origin: crate::Origin::Private,
     lineage: crate::Lineage::Original,
     since: "0.1",
